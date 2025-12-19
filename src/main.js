@@ -1,9 +1,7 @@
 import './style.css'
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader'
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader'
-import fragmentShader from './shaders/fragment.glsl'
-import vertexShader from './shaders/vertex.glsl'
 import { Clock } from 'three';
 import { GetSceneBounds } from './utils';
 
@@ -16,7 +14,7 @@ canvas.height = innerHeight;
 
 const scene = new THREE.Scene()
 
-const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})
+const renderer = new THREE.WebGPURenderer({canvas,antialias:true,alpha:true})
 
 const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,1,1000)
 camera.position.z = 5
