@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader'
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader'
 import { Clock } from 'three';
-import { GetSceneBounds } from './utils';
+import { GetSceneBounds, GetSquares } from './utils';
 
 const {PI} = Math
 
@@ -15,12 +15,10 @@ canvas.height = innerHeight;
 const scene = new THREE.Scene()
 
 const renderer = new THREE.WebGPURenderer({canvas,antialias:true,alpha:true})
+renderer.setClearColor(0x000000)
 
 const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,1,1000)
 camera.position.z = 5
-
-
-const material = new THREE.MeshNormalMaterial()
 
 
 const Manager = new THREE.LoadingManager();
@@ -36,14 +34,16 @@ GLB.setDRACOLoader(Draco)
 
 const { width:SceneWidth,height:SceneHeight } = GetSceneBounds(renderer,camera)
 
+// Adding Squares
 
-const Cube = new THREE.Mesh(
-  new THREE.PlaneGeometry(SceneWidth,SceneHeight),
-  material
-)
+const squares = GetSquares(.1,5)
 
+console.log(squares)
 
-scene.add(Cube)
+if(squares){
+  scene.add(squares)
+}
+
 
 const clock = new Clock()
 let PrevTime = clock.getElapsedTime()
