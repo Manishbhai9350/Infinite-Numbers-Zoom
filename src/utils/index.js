@@ -17,9 +17,9 @@ export function GetSquare(size = 0, nos = 0) {
 
   const TotalPlanes = (nos - 1) * 4;
   const StartPosition = new Vector3(
-    -((nos / 2 - 1 / 2) * size),
-    -((nos / 2 - 1 / 2) * size),
-    3
+    -((nos / 2 - 1/2) * size),
+    -((nos / 2 - 1/2) * size),
+    0
   );
   const Direction = new Vector2(1, 0);
 
@@ -52,22 +52,17 @@ export function GetSquare(size = 0, nos = 0) {
 }
 
 export function GetAllSquares(size = 0, nos = 0) {
-  const SquaresParent = new Group();
+    const SquaresParent = new Group()
 
-  let currentNos = nos;
+    for(let i = 0; i < 20; i++) {
+        const Squares = GetSquare(size,nos)
+        const scale = 1.25 ** i
+        Squares.scale.setScalar(scale)
+        console.log(scale)
+        SquaresParent.add(Squares)
+    }
 
-  for (let i = 0; i <= nos + 1; i++) {
-    if (currentNos <= 1) break;
-
-    const Squares = GetSquare(size, currentNos);
-
-    // no scaling at all
-    SquaresParent.add(Squares);
-
-    currentNos -= 2; // remove one cell per side
-  }
-
-  return SquaresParent;
+    return SquaresParent
 }
 
 export function GetSceneBounds(
