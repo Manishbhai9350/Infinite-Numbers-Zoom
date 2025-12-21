@@ -1,70 +1,83 @@
-import { Group, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Vector2, Vector3, WebGPURenderer } from "three/webgpu";
+import {
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Vector2,
+  Vector3,
+  WebGPURenderer,
+} from "three/webgpu";
 import { degToRad } from "three/src/math/MathUtils.js";
 
+export function GetSquare(size = 0, nos = 0) {
+  if (!size || !nos) return null;
 
-export function GetPositions(nos) {
-    const Positions = [];
-}
+  const Squares = new Group();
 
+  const TotalPlanes = (nos - 1) * 4;
+  const StartPosition = new Vector3(
+    -((nos / 2 - 1 / 2) * size),
+    -((nos / 2 - 1 / 2) * size),
+    3
+  );
+  const Direction = new Vector2(1, 0);
 
-export function GetSquares(size = 0,nos = 0){
-    if(!size || !nos) return null;
+  for (let i = 0; i < TotalPlanes; i++) {
+    const square = new Mesh(
+      new PlaneGeometry(size, size),
+      new MeshBasicMaterial({ color: "red", wireframe: true })
+    );
+    Squares.add(square);
 
-    const Squares = new Group();
+    const Position = new Vector3().copy(StartPosition);
 
-    const TotalPlanes = (nos-1) * 4;
-    const StartPosition = new Vector3(
-        -(nos/2 * size),
-        -(nos/2 * size),
-        3
-    )
-    const Direction = new Vector2(1,0)
+    square.position.copy(Position);
 
-    for(let i = 0; i < TotalPlanes; i++) {
-        const square = new Mesh(
-            new PlaneGeometry(size,size),
-            new MeshBasicMaterial({color:'red'})
-        )
-        Squares.add(square)
-
-
-        const Position = new Vector3().copy(StartPosition)
-
-        square.position.copy(Position);
-
-
-        // if(Math.floor(TotalPlanes / nos))
-
-        const lane = Math.floor(i / nos)
-
-        console.log(lane,i)
-
-        if(lane == 1) {
-            Direction.set(0,-1)
-        }
-        if(lane == 2) {
-            Direction.set(-1,0)
-        }
-        if(lane == 3) {
-            Direction.set(0,1)
-        }
-
-
-        StartPosition.x += Direction.x * size
-        StartPosition.y += Direction.y * size
-
+    if (i + 1 == nos * 1) {
+      Direction.set(0, 1);
+    }
+    if (i + 2 == nos * 2) {
+      Direction.set(-1, 0);
+    }
+    if (i + 3 == nos * 3) {
+      Direction.set(0, -1);
     }
 
-    return Squares;
+    StartPosition.x += Direction.x * size;
+    StartPosition.y += Direction.y * size;
+  }
 
+  return Squares;
 }
 
+export function GetAllSquares(size = 0, nos = 0) {
+  const SquaresParent = new Group();
 
-export function GetSceneBounds(renderer = new WebGPURenderer(),camera = new PerspectiveCamera()){
-    const aspect = camera.aspect;
-    const z = camera.position.z;
-    const theta = degToRad(camera.fov) / 2;
-    const height = Math.tan(theta) * z * 2;
-    const width =  height * aspect;
-    return {width,height}
+  let currentNos = nos;
+
+  for (let i = 0; i <= nos + 1; i++) {
+    if (currentNos <= 1) break;
+
+    const Squares = GetSquare(size, currentNos);
+
+    // no scaling at all
+    SquaresParent.add(Squares);
+
+    currentNos -= 2; // remove one cell per side
+  }
+
+  return SquaresParent;
+}
+
+export function GetSceneBounds(
+  renderer = new WebGPURenderer(),
+  camera = new PerspectiveCamera()
+) {
+  const aspect = camera.aspect;
+  const z = camera.position.z;
+  const theta = degToRad(camera.fov) / 2;
+  const height = Math.tan(theta) * z * 2;
+  const width = height * aspect;
+  return { width, height };
 }

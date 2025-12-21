@@ -3,7 +3,8 @@ import * as THREE from 'three/webgpu';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader'
 import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader'
 import { Clock } from 'three';
-import { GetSceneBounds, GetSquares } from './utils';
+import { GetSceneBounds, GetAllSquares } from './utils';
+import { OrbitControls } from 'three/examples/jsm/Addons.js';
 
 const {PI} = Math
 
@@ -19,6 +20,8 @@ renderer.setClearColor(0x000000)
 
 const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,1,1000)
 camera.position.z = 5
+
+const controls = new OrbitControls(camera,canvas)
 
 
 const Manager = new THREE.LoadingManager();
@@ -36,9 +39,7 @@ const { width:SceneWidth,height:SceneHeight } = GetSceneBounds(renderer,camera)
 
 // Adding Squares
 
-const squares = GetSquares(.1,5)
-
-console.log(squares)
+const squares = GetAllSquares(.1,10)
 
 if(squares){
   scene.add(squares)
